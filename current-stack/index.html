@@ -1,0 +1,1913 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GO.Land — Where Golanis Get Together</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Warm Winter Mountain Lodge Palette */
+      --basalt-950: #14110f;
+      --basalt-900: #1d1814;
+      --basalt-800: #27201a;
+      --basalt-700: #362c23;
+      --timber-800: #3e2b1d;
+      --timber-600: #6b472b;
+      --amber-500: #dfa043;
+      --amber-400: #f0bc68;
+      --amber-300: #f7d79c;
+      --amber-glow: rgba(223, 160, 67, 0.28);
+      --cream-100: #f7f1e6;
+      --cream-200: #ece1cf;
+      --cream-300: #d9c8ae;
+      --olive-600: #556640;
+      --olive-400: #7b8e60;
+      --ink-dark: #211a14;
+      --ink-muted: #665849;
+      --ink-light: #f4ece0;
+      --ink-light-muted: #c2b29d;
+
+      /* Scoped ONLY inside VR & Laser Tag frames */
+      --vr-blue: #38bdf8;
+      --vr-purple: #a855f7;
+      --vr-glow: rgba(56, 189, 248, 0.35);
+
+      /* Motion Tokens (Emil Kowalski easing) */
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+      --max-w: 1200px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background: var(--basalt-950);
+      color: var(--ink-light);
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Heebo', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      background: var(--basalt-950);
+      color: var(--ink-light);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .brand, .font-display {
+      font-family: 'Rubik', 'Heebo', system-ui, sans-serif;
+      margin: 0;
+      line-height: 1.15;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--amber-400);
+      outline-offset: 3px;
+    }
+
+    /* Scroll Progress Bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--olive-400), var(--amber-500), var(--amber-300));
+      transform-origin: left center;
+      transform: scaleX(0);
+      z-index: 1000;
+      pointer-events: none;
+    }
+    html[dir="rtl"] #scroll-progress {
+      transform-origin: right center;
+    }
+
+    /* Header / Nav */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 900;
+      padding: 14px 24px;
+      transition: background 240ms var(--ease-out), backdrop-filter 240ms var(--ease-out), border-color 240ms var(--ease-out);
+      border-bottom: 1px solid transparent;
+    }
+    .site-header.scrolled {
+      background: rgba(20, 17, 15, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom-color: rgba(223, 160, 67, 0.18);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+      color: var(--amber-400);
+    }
+    .brand-link svg {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--cream-200);
+      position: relative;
+      padding: 4px 0;
+      transition: color 180ms ease;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2px;
+      background: var(--amber-400);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 220ms var(--ease-out);
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--amber-300);
+    }
+    .nav-links a.active::after, .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 11px 22px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 140ms var(--ease-out), background 180ms ease, box-shadow 180ms ease, color 180ms ease;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--amber-400), var(--amber-500));
+      color: var(--basalt-950);
+      box-shadow: 0 6px 20px rgba(223, 160, 67, 0.25);
+    }
+    .btn-primary:hover {
+      box-shadow: 0 8px 26px rgba(223, 160, 67, 0.38);
+      transform: translateY(-1px);
+    }
+    .btn-ghost {
+      background: rgba(247, 241, 230, 0.08);
+      color: var(--cream-100);
+      border: 1px solid rgba(247, 241, 230, 0.2);
+    }
+    .btn-ghost:hover {
+      background: rgba(247, 241, 230, 0.16);
+    }
+    .lang-toggle {
+      padding: 7px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: rgba(223, 160, 67, 0.14);
+      color: var(--amber-300);
+      border: 1px solid rgba(223, 160, 67, 0.35);
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: transform 130ms var(--ease-out), background 180ms ease;
+    }
+    .lang-toggle:hover { background: rgba(223, 160, 67, 0.25); }
+    .lang-toggle:active { transform: scale(0.95); }
+
+    /* Mobile menu toggle */
+    .menu-btn {
+      display: none;
+      background: rgba(247, 241, 230, 0.08);
+      border: 1px solid rgba(247, 241, 230, 0.2);
+      color: var(--cream-100);
+      border-radius: 10px;
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Olive sprig divider */
+    .sprig-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 0 auto 20px;
+      color: var(--olive-400);
+    }
+    .sprig-divider::before, .sprig-divider::after {
+      content: '';
+      height: 1px;
+      width: 56px;
+      background: linear-gradient(90deg, transparent, currentColor);
+      opacity: 0.5;
+    }
+    .sprig-divider::after {
+      background: linear-gradient(90deg, currentColor, transparent);
+    }
+    .sprig-svg {
+      width: 34px;
+      height: 22px;
+      transform-origin: center bottom;
+      animation: sprigSway 5.5s ease-in-out infinite;
+    }
+    @keyframes sprigSway {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(3deg); }
+    }
+
+    /* Sections */
+    .section {
+      position: relative;
+      padding: 96px 24px;
+    }
+    .section-dark {
+      background: var(--basalt-900);
+      color: var(--ink-light);
+    }
+    .section-stone {
+      background: linear-gradient(180deg, var(--basalt-950) 0%, var(--basalt-800) 100%);
+      color: var(--ink-light);
+    }
+    .section-cream {
+      background: var(--cream-100);
+      color: var(--ink-dark);
+    }
+    .section-cream .section-sub { color: var(--ink-muted); }
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+    .section-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 56px;
+    }
+    .section-head h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .section-sub {
+      font-size: 1.08rem;
+      color: var(--ink-light-muted);
+      margin: 0;
+    }
+
+    /* Brushstroke edge transition */
+    .brush-edge {
+      width: 100%;
+      height: 44px;
+      display: block;
+      margin-top: -1px;
+    }
+
+    /* Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 650ms var(--ease-out), transform 650ms var(--ease-out);
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 80ms; }
+    .reveal-delay-2 { transition-delay: 160ms; }
+    .reveal-delay-3 { transition-delay: 240ms; }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 112px 24px 80px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 70% 55% at 50% 42%, rgba(223, 160, 67, 0.22), transparent 70%),
+        linear-gradient(180deg, #120f0d 0%, #201913 55%, #171310 100%);
+    }
+    #ember-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .hero-mountains {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 36vh;
+      min-height: 220px;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .hero-mountains path {
+      transition: transform 120ms linear;
+      will-change: transform;
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 3;
+      max-width: var(--max-w);
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      background: rgba(223, 160, 67, 0.14);
+      border: 1px solid rgba(223, 160, 67, 0.4);
+      color: var(--amber-300);
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber-400);
+      animation: dotPulse 2.2s ease-in-out infinite;
+    }
+    @keyframes dotPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.55; }
+    }
+    .hero h1 {
+      font-size: clamp(3.2rem, 7vw, 5.4rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: var(--cream-100);
+      text-shadow: 0 8px 36px rgba(0, 0, 0, 0.45);
+      margin-bottom: 12px;
+    }
+    .hero h1 span { color: var(--amber-400); }
+    .hero-tagline {
+      font-size: clamp(1.35rem, 2.6vw, 1.9rem);
+      font-weight: 500;
+      color: var(--amber-300);
+      margin: 0 0 18px;
+    }
+    .hero-desc {
+      font-size: 1.08rem;
+      color: var(--cream-200);
+      max-width: 540px;
+      margin: 0 0 28px;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Birthday Club Card in Hero */
+    .club-card {
+      background: rgba(31, 25, 20, 0.86);
+      border: 1px solid rgba(223, 160, 67, 0.3);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      position: relative;
+      overflow: hidden;
+    }
+    .club-card::before {
+      content: '';
+      position: absolute;
+      inset: -40% -20% auto auto;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(223, 160, 67, 0.18), transparent 70%);
+      pointer-events: none;
+    }
+    .club-card h3 {
+      font-size: 1.45rem;
+      color: var(--amber-300);
+      margin-bottom: 6px;
+    }
+    .club-card p {
+      margin: 0 0 18px;
+      font-size: 0.94rem;
+      color: var(--ink-light-muted);
+    }
+    .form-field {
+      margin-bottom: 12px;
+    }
+    .form-field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--cream-200);
+      margin-bottom: 5px;
+    }
+    .form-field input, .form-field select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(223, 160, 67, 0.25);
+      background: rgba(18, 15, 13, 0.85);
+      color: var(--cream-100);
+      font-size: 0.95rem;
+      transition: border-color 180ms ease, box-shadow 180ms ease;
+    }
+    .form-field input:focus, .form-field select:focus {
+      outline: none;
+      border-color: var(--amber-400);
+      box-shadow: 0 0 0 3px rgba(223, 160, 67, 0.18);
+    }
+    .club-success {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(85, 102, 64, 0.28);
+      border: 1px solid rgba(123, 142, 96, 0.55);
+      color: var(--cream-100);
+      font-size: 0.92rem;
+    }
+    .club-success.show { display: block; animation: popIn 320ms var(--ease-spring); }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95) translateY(6px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* 4 ACTIVITY PILLARS */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+    }
+    .pillar-card {
+      background: var(--basalt-800);
+      border: 1px solid rgba(223, 160, 67, 0.18);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform 280ms var(--ease-out), border-color 240ms ease, box-shadow 280ms ease;
+      position: relative;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .pillar-card:hover {
+        transform: translateY(-6px);
+        border-color: rgba(223, 160, 67, 0.45);
+        box-shadow: 0 22px 44px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    /* Circular Vignette Frame */
+    .vignette-frame {
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      background: radial-gradient(circle at 40% 35%, #3b2c20, #16120f);
+      border: 3px solid rgba(223, 160, 67, 0.38);
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.65), 0 12px 30px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+      transition: transform 260ms var(--ease-out);
+    }
+    /* Scoped Neon accents ONLY inside VR & Laser Tag vignette frames */
+    .vignette-frame.neon-scope {
+      border-color: rgba(56, 189, 248, 0.55);
+      background: radial-gradient(circle at 50% 40%, #1c1733, #0e0c18);
+      box-shadow: inset 0 0 32px rgba(168, 85, 247, 0.25), 0 12px 32px rgba(56, 189, 248, 0.16);
+    }
+    .vignette-frame svg {
+      width: 100%;
+      height: 100%;
+    }
+    .pillar-card h3 {
+      font-size: 1.55rem;
+      color: var(--cream-100);
+      margin-bottom: 10px;
+    }
+    .pillar-card p {
+      color: var(--ink-light-muted);
+      font-size: 0.98rem;
+      margin: 0 0 16px;
+      max-width: 420px;
+    }
+    .pillar-stats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: auto;
+    }
+    .stat-chip {
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: rgba(223, 160, 67, 0.12);
+      color: var(--amber-300);
+      border: 1px solid rgba(223, 160, 67, 0.28);
+    }
+    .pillar-card.has-neon .stat-chip {
+      background: rgba(56, 189, 248, 0.1);
+      color: #bae6fd;
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    /* Ambient SVG animations inside frames */
+    @keyframes steamRise {
+      0% { transform: translateY(8px); opacity: 0; }
+      40% { opacity: 0.7; }
+      100% { transform: translateY(-22px); opacity: 0; }
+    }
+    .steam-1 { animation: steamRise 3.2s ease-in-out infinite; }
+    .steam-2 { animation: steamRise 3.2s ease-in-out infinite 1s; }
+    .steam-3 { animation: steamRise 3.2s ease-in-out infinite 2s; }
+
+    @keyframes vrSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vr-orbit {
+      transform-origin: 105px 105px;
+      animation: vrSpin 14s linear infinite;
+    }
+    @keyframes laserSweep {
+      0%, 100% { transform: rotate(-16deg); opacity: 0.5; }
+      50% { transform: rotate(16deg); opacity: 1; }
+    }
+    .laser-beam {
+      transform-origin: 24px 160px;
+      animation: laserSweep 2.8s ease-in-out infinite;
+    }
+    .laser-beam-2 {
+      transform-origin: 186px 160px;
+      animation: laserSweep 3.4s ease-in-out infinite reverse;
+    }
+
+    /* Interactive Bowling Strike Animation */
+    .bowling-ball {
+      transition: transform 680ms cubic-bezier(0.22, 0.85, 0.32, 1);
+    }
+    .bowling-pin {
+      transform-origin: center bottom;
+      transition: transform 420ms var(--ease-out), opacity 420ms ease;
+    }
+    .vignette-frame.strike .bowling-ball {
+      transform: translate(0px, -92px) scale(0.55);
+    }
+    .vignette-frame.strike .pin-a { transform: translate(-18px, -16px) rotate(-48deg); opacity: 0.25; }
+    .vignette-frame.strike .pin-b { transform: translate(18px, -18px) rotate(52deg); opacity: 0.25; }
+    .vignette-frame.strike .pin-c { transform: translate(-6px, -22px) rotate(-28deg); opacity: 0.2; }
+    .strike-btn {
+      margin-top: 14px;
+      padding: 7px 14px;
+      font-size: 0.84rem;
+    }
+
+    /* PACKAGES & CALCULATOR (Cream Lodge Section) */
+    .calc-wrap {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .pkg-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .pkg-tab {
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(33, 26, 20, 0.2);
+      background: #fffaf0;
+      color: var(--ink-dark);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 180ms ease, color 180ms ease, transform 130ms var(--ease-out);
+    }
+    .pkg-tab:active { transform: scale(0.96); }
+    .pkg-tab.active {
+      background: var(--timber-800);
+      color: var(--amber-300);
+      border-color: var(--timber-800);
+    }
+    .pkg-panel {
+      display: none;
+      background: #fffaf0;
+      border: 1px solid rgba(33, 26, 20, 0.12);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: 0 12px 30px rgba(33, 26, 20, 0.08);
+    }
+    .pkg-panel.active { display: block; animation: popIn 260ms var(--ease-out); }
+    .pkg-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(33, 26, 20, 0.1);
+      gap: 14px;
+    }
+    .pkg-row:last-child { border-bottom: none; }
+    .pkg-price {
+      font-family: 'Rubik', sans-serif;
+      font-weight: 800;
+      font-size: 1.35rem;
+      color: var(--timber-800);
+      white-space: nowrap;
+    }
+    .addon-check {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .addon-check input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--timber-600);
+    }
+
+    .summary-card {
+      background: var(--basalt-900);
+      color: var(--cream-100);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      border: 1px solid rgba(223, 160, 67, 0.3);
+      position: sticky;
+      top: 96px;
+    }
+    .summary-total {
+      font-family: 'Rubik', sans-serif;
+      font-size: 2.6rem;
+      font-weight: 900;
+      color: var(--amber-400);
+      margin: 8px 0 14px;
+      transition: transform 200ms var(--ease-spring);
+    }
+    .summary-total.bump { transform: scale(1.06); }
+
+    /* MENU */
+    .menu-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+    .menu-tab {
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      background: rgba(247, 241, 230, 0.08);
+      border: 1px solid rgba(247, 241, 230, 0.16);
+      color: var(--cream-200);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 180ms ease, color 180ms ease, transform 130ms var(--ease-out);
+    }
+    .menu-tab.active {
+      background: var(--amber-400);
+      color: var(--basalt-950);
+      border-color: var(--amber-400);
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .menu-item {
+      background: var(--basalt-800);
+      border: 1px solid rgba(223, 160, 67, 0.16);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      animation: popIn 260ms var(--ease-out);
+    }
+    .menu-item.hidden { display: none; }
+    .menu-item h4 { font-size: 1.12rem; color: var(--cream-100); margin-bottom: 4px; }
+    .menu-item p { margin: 0; font-size: 0.92rem; color: var(--ink-light-muted); }
+    .menu-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--amber-300);
+      white-space: nowrap;
+      align-self: flex-start;
+    }
+
+    /* PRICES & HOURS */
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+    .info-card {
+      background: #fffaf0;
+      border: 1px solid rgba(33, 26, 20, 0.12);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      color: var(--ink-dark);
+    }
+    .info-card h3 {
+      font-size: 1.45rem;
+      margin-bottom: 16px;
+      color: var(--timber-800);
+    }
+    .data-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(33, 26, 20, 0.1);
+      gap: 12px;
+    }
+    .data-row:last-child { border-bottom: none; }
+    .closed-pill {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(160, 60, 40, 0.14);
+      color: #8f2d1b;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    /* ABOUT US */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .charity-box {
+      margin-top: 20px;
+      padding: 20px 22px;
+      border-radius: var(--radius-md);
+      background: rgba(85, 102, 64, 0.22);
+      border: 1px solid rgba(123, 142, 96, 0.5);
+    }
+    .charity-box strong { color: var(--amber-300); }
+
+    /* CONTACT */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .contact-card {
+      background: var(--basalt-800);
+      border: 1px solid rgba(223, 160, 67, 0.22);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      text-align: center;
+    }
+    .contact-card h4 { color: var(--amber-300); margin-bottom: 8px; }
+    .contact-card a, .contact-card p { color: var(--cream-100); margin: 0; }
+
+    /* Accessibility block */
+    .a11y-box {
+      margin-top: 32px;
+      padding: 20px 24px;
+      border-radius: var(--radius-md);
+      background: rgba(247, 241, 230, 0.05);
+      border: 1px solid rgba(247, 241, 230, 0.16);
+      font-size: 0.94rem;
+      color: var(--ink-light-muted);
+    }
+    .a11y-box code {
+      background: rgba(223, 160, 67, 0.16);
+      color: var(--amber-300);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--basalt-950);
+      border-top: 1px solid rgba(223, 160, 67, 0.16);
+      padding: 32px 24px;
+      text-align: center;
+      color: var(--ink-light-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Floating WhatsApp Button */
+    .whatsapp-fab {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 950;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #25d366;
+      color: #0b2415;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 28px rgba(37, 211, 102, 0.35);
+      transition: transform 180ms var(--ease-spring), box-shadow 180ms ease;
+    }
+    html[dir="rtl"] .whatsapp-fab {
+      right: auto;
+      left: 22px;
+    }
+    .whatsapp-fab:hover {
+      transform: scale(1.08);
+      box-shadow: 0 14px 34px rgba(37, 211, 102, 0.5);
+    }
+    .whatsapp-fab:active { transform: scale(0.95); }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      .hero-grid, .pillars-grid, .calc-wrap, .split-2, .about-grid, .menu-grid {
+        grid-template-columns: 1fr;
+      }
+      .contact-grid { grid-template-columns: 1fr; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 66px;
+        left: 16px;
+        right: 16px;
+        background: rgba(20, 17, 15, 0.97);
+        border: 1px solid rgba(223, 160, 67, 0.25);
+        border-radius: var(--radius-md);
+        padding: 18px;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .nav-links.open { display: flex; }
+      .menu-btn { display: inline-flex; }
+      .summary-card { position: static; }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal {
+        transform: none !important;
+        transition: opacity 250ms ease !important;
+      }
+      .sprig-svg, .pulse-dot, .steam-1, .steam-2, .steam-3, .vr-orbit, .laser-beam, .laser-beam-2 {
+        animation: none !important;
+      }
+      .hero-mountains path, .vignette-frame, .bowling-ball, .bowling-pin {
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="nav-inner">
+      <a href="#top" class="brand-link" aria-label="GO.Land Home">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M4 25L12 11L18 20L22 14L28 25H4Z" fill="#dfa043" fill-opacity="0.28" stroke="#f0bc68" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="22" cy="8" r="3" fill="#f0bc68"/>
+        </svg>
+        <span>GO.Land</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#activities" data-i18n="nav_activities">Activities</a></li>
+          <li><a href="#packages" data-i18n="nav_packages">Parties & Groups</a></li>
+          <li><a href="#menu" data-i18n="nav_menu">Food & Bar</a></li>
+          <li><a href="#hours" data-i18n="nav_hours">Prices & Hours</a></li>
+          <li><a href="#about" data-i18n="nav_about">About</a></li>
+          <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Toggle language">עברית</button>
+        <button class="menu-btn" id="menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <canvas id="ember-canvas" aria-hidden="true"></canvas>
+      <div class="hero-grid">
+        <div>
+          <div class="hero-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span data-i18n="hero_opening">Opening Summer, 2028</span>
+          </div>
+          <h1><span>GO.</span>Land</h1>
+          <p class="hero-tagline" data-i18n="hero_tagline">Where Golanis Get Together</p>
+          <p class="hero-desc" data-i18n="hero_desc">
+            A warm winter mountain lodge in Katzrin bringing bowling, VR, two-level laser tag, and a Glatt Kosher meat kitchen &amp; bar under one timber roof.
+          </p>
+          <div class="hero-ctas">
+            <a href="#activities" class="btn btn-primary" data-i18n="hero_cta_explore">Explore Activities</a>
+            <a href="#packages" class="btn btn-ghost" data-i18n="hero_cta_parties">Parties &amp; Pricing</a>
+          </div>
+        </div>
+
+        <!-- Birthday Club Form -->
+        <aside class="club-card" aria-labelledby="club-title">
+          <h3 id="club-title" data-i18n="club_title">Join the Birthday Club</h3>
+          <p data-i18n="club_sub">Get early opening invites, founding-member perks, and birthday surprises before Summer 2028.</p>
+          <form id="club-form">
+            <div class="form-field">
+              <label for="club-name" data-i18n="club_name">Full Name</label>
+              <input id="club-name" name="name" type="text" required placeholder="e.g. Noa Cohen" />
+            </div>
+            <div class="form-field">
+              <label for="club-email" data-i18n="club_email">Email Address</label>
+              <input id="club-email" name="email" type="email" required placeholder="name@example.com" />
+            </div>
+            <div class="form-field">
+              <label for="club-month" data-i18n="club_month">Birthday Month</label>
+              <select id="club-month" name="month" required>
+                <option value="Jan">January / ינואר</option>
+                <option value="Feb">February / פברואר</option>
+                <option value="Mar">March / מרץ</option>
+                <option value="Apr">April / אפריל</option>
+                <option value="May">May / מאי</option>
+                <option value="Jun">June / יוני</option>
+                <option value="Jul">July / יולי</option>
+                <option value="Aug">August / אוגוסט</option>
+                <option value="Sep">September / ספטמבר</option>
+                <option value="Oct">October / אוקטובר</option>
+                <option value="Nov">November / נובמבר</option>
+                <option value="Dec">December / דצמבר</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="club_submit">Save My Spot</button>
+          </form>
+          <div class="club-success" id="club-success" role="status" aria-live="polite" data-i18n="club_success">
+            Welcome to the GO.Land Birthday Club! Your spot is saved for our Summer 2028 launch.
+          </div>
+        </aside>
+      </div>
+
+      <!-- Layered Golan Mountain Parallax SVG -->
+      <svg class="hero-mountains" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+        <path id="mtn-far" d="M0,210 L180,145 L360,188 L560,112 L790,175 L1020,96 L1240,162 L1440,128 L1440,320 L0,320 Z" fill="#2a211a" opacity="0.65"/>
+        <path id="mtn-mid" d="M0,245 L220,178 L440,224 L690,152 L930,215 L1180,160 L1440,208 L1440,320 L0,320 Z" fill="#201914" opacity="0.88"/>
+        <path id="mtn-near" d="M0,280 L310,238 L610,268 L940,226 L1220,264 L1440,242 L1440,320 L0,320 Z" fill="#1d1814"/>
+      </svg>
+    </section>
+
+    <!-- 4 ACTIVITY PILLARS -->
+    <section class="section section-dark" id="activities">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="sprig-divider" aria-hidden="true">
+            <svg class="sprig-svg" viewBox="0 0 40 24" fill="none">
+              <path d="M4 20C14 14 26 9 36 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <ellipse cx="14" cy="11" rx="4.5" ry="2.2" transform="rotate(-35 14 11)" fill="currentColor" opacity="0.8"/>
+              <ellipse cx="24" cy="7" rx="4.5" ry="2.2" transform="rotate(-25 24 7)" fill="currentColor" opacity="0.8"/>
+              <ellipse cx="21" cy="16" rx="4.5" ry="2.2" transform="rotate(15 21 16)" fill="currentColor" opacity="0.65"/>
+            </svg>
+          </div>
+          <h2 data-i18n="act_title">Four Worlds Under One Roof</h2>
+          <p class="section-sub" data-i18n="act_sub">Built for Golan winters, summer nights, family Fridays, and unforgettable celebrations.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <!-- 1. Bowling -->
+          <article class="pillar-card reveal">
+            <div class="vignette-frame" id="bowling-frame">
+              <svg viewBox="0 0 210 210" fill="none" aria-label="Illustrated bowling lane">
+                <polygon points="72,38 138,38 168,195 42,195" fill="#6b472b" opacity="0.45"/>
+                <line x1="88" y1="38" x2="72" y2="195" stroke="#f0bc68" stroke-opacity="0.25" stroke-width="1"/>
+                <line x1="105" y1="38" x2="105" y2="195" stroke="#f0bc68" stroke-opacity="0.25" stroke-width="1"/>
+                <line x1="122" y1="38" x2="138" y2="195" stroke="#f0bc68" stroke-opacity="0.25" stroke-width="1"/>
+                <!-- Pins -->
+                <g class="bowling-pin pin-a">
+                  <ellipse cx="90" cy="68" rx="6" ry="12" fill="#f7f1e6"/>
+                  <rect x="85" y="62" width="10" height="3" fill="#c25236"/>
+                </g>
+                <g class="bowling-pin pin-b">
+                  <ellipse cx="120" cy="68" rx="6" ry="12" fill="#f7f1e6"/>
+                  <rect x="115" y="62" width="10" height="3" fill="#c25236"/>
+                </g>
+                <g class="bowling-pin pin-c">
+                  <ellipse cx="105" cy="76" rx="6.5" ry="13" fill="#fffaf0"/>
+                  <rect x="99.5" y="69" width="11" height="3" fill="#c25236"/>
+                </g>
+                <!-- Ball -->
+                <g class="bowling-ball">
+                  <circle cx="105" cy="166" r="19" fill="#dfa043"/>
+                  <circle cx="99" cy="158" r="3" fill="#1d1814"/>
+                  <circle cx="107" cy="155" r="2.8" fill="#1d1814"/>
+                  <circle cx="106" cy="163" r="2.6" fill="#1d1814"/>
+                </g>
+              </svg>
+            </div>
+            <h3 data-i18n="bowl_title">Bowling Lounge</h3>
+            <p data-i18n="bowl_desc">10 full-size lanes framed in warm timber, crisp scoring, bumpers for younger bowlers, and lounge seating built for long evenings.</p>
+            <div class="pillar-stats">
+              <span class="stat-chip" data-i18n="bowl_stat1">10 Lanes</span>
+              <span class="stat-chip" data-i18n="bowl_stat2">All Ages</span>
+            </div>
+            <button type="button" class="btn btn-ghost strike-btn" id="strike-btn" data-i18n="bowl_try">Roll a Strike</button>
+          </article>
+
+          <!-- 2. VR Arena (Subtle neon blue/purple ONLY inside frame) -->
+          <article class="pillar-card has-neon reveal reveal-delay-1">
+            <div class="vignette-frame neon-scope">
+              <svg viewBox="0 0 210 210" fill="none" aria-label="Illustrated VR Arena">
+                <circle cx="105" cy="105" r="78" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="6 6"/>
+                <g class="vr-orbit">
+                  <ellipse cx="105" cy="105" rx="72" ry="28" stroke="#a855f7" stroke-opacity="0.65" stroke-width="1.8"/>
+                  <circle cx="177" cy="105" r="5" fill="#38bdf8"/>
+                </g>
+                <rect x="68" y="88" width="74" height="36" rx="14" fill="#161124" stroke="#38bdf8" stroke-width="2.5"/>
+                <path d="M84 106 C92 98, 102 98, 105 106 C108 98, 118 98, 126 106" stroke="#a855f7" stroke-width="2.4" stroke-linecap="round"/>
+                <line x1="40" y1="158" x2="170" y2="158" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <h3 data-i18n="vr_title">VR Arena</h3>
+            <p data-i18n="vr_desc">Shared immersive adventures built for friends, families, and teams jumping into fast-paced worlds together.</p>
+            <div class="pillar-stats">
+              <span class="stat-chip" data-i18n="vr_stat1">6 Players</span>
+              <span class="stat-chip" data-i18n="vr_stat2">15 Min Sessions</span>
+            </div>
+          </article>
+
+          <!-- 3. Laser Tag (Subtle neon blue/purple ONLY inside frame) -->
+          <article class="pillar-card has-neon reveal reveal-delay-2">
+            <div class="vignette-frame neon-scope">
+              <svg viewBox="0 0 210 210" fill="none" aria-label="Illustrated two-level Laser Tag arena">
+                <!-- Two-level platforms -->
+                <rect x="34" y="128" width="142" height="10" rx="4" fill="#2b2142" stroke="#38bdf8" stroke-width="1.4"/>
+                <rect x="52" y="82" width="106" height="9" rx="4" fill="#2b2142" stroke="#a855f7" stroke-width="1.4"/>
+                <line x1="72" y1="91" x2="72" y2="128" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="2"/>
+                <line x1="138" y1="91" x2="138" y2="128" stroke="#a855f7" stroke-opacity="0.45" stroke-width="2"/>
+                <!-- Animated laser beams -->
+                <g class="laser-beam">
+                  <line x1="24" y1="160" x2="165" y2="52" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" opacity="0.85"/>
+                </g>
+                <g class="laser-beam-2">
+                  <line x1="186" y1="160" x2="48" y2="48" stroke="#a855f7" stroke-width="2.2" stroke-linecap="round" opacity="0.8"/>
+                </g>
+                <circle cx="105" cy="105" r="5" fill="#38bdf8"/>
+              </svg>
+            </div>
+            <h3 data-i18n="lt_title">Laser Tag Arena</h3>
+            <p data-i18n="lt_desc">Two-level tactical arena packed with game modes for squads, birthdays, and high-energy group battles.</p>
+            <div class="pillar-stats">
+              <span class="stat-chip" data-i18n="lt_stat1">2 Levels</span>
+              <span class="stat-chip" data-i18n="lt_stat2">17+ Modes</span>
+              <span class="stat-chip" data-i18n="lt_stat3">Up to 24 Players</span>
+              <span class="stat-chip" data-i18n="lt_stat4">30 Min</span>
+              <span class="stat-chip" data-i18n="lt_stat5">Min 120 cm</span>
+            </div>
+          </article>
+
+          <!-- 4. Glatt Kosher Meat Kitchen & Bar -->
+          <article class="pillar-card reveal reveal-delay-3">
+            <div class="vignette-frame">
+              <svg viewBox="0 0 210 210" fill="none" aria-label="Illustrated Glatt Kosher Kitchen and Bar">
+                <!-- Steam wisps -->
+                <path class="steam-1" d="M84 82 C80 72, 88 64, 84 54" stroke="#f7d79c" stroke-width="2.4" stroke-linecap="round" opacity="0.6"/>
+                <path class="steam-2" d="M105 78 C101 66, 109 58, 105 46" stroke="#f7d79c" stroke-width="2.4" stroke-linecap="round" opacity="0.6"/>
+                <path class="steam-3" d="M126 82 C122 72, 130 64, 126 54" stroke="#f7d79c" stroke-width="2.4" stroke-linecap="round" opacity="0.6"/>
+                <!-- Warm cloche / plate -->
+                <path d="M56 128 C56 98, 154 98, 154 128 Z" fill="#dfa043" fill-opacity="0.28" stroke="#f0bc68" stroke-width="2.5"/>
+                <circle cx="105" cy="96" r="6" fill="#f0bc68"/>
+                <rect x="44" y="132" width="122" height="10" rx="5" fill="#f0bc68"/>
+                <path d="M72 156 L138 156" stroke="#c2b29d" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+              </svg>
+            </div>
+            <h3 data-i18n="food_title">Glatt Kosher Meat Kitchen &amp; Bar</h3>
+            <p data-i18n="food_desc">Hearty wood-fired comfort food, smash burgers, shareable platters, craft cocktails, mocktails, and cold Golan taps.</p>
+            <div class="pillar-stats">
+              <span class="stat-chip" data-i18n="food_stat1">Glatt Kosher Meat</span>
+              <span class="stat-chip" data-i18n="food_stat2">Full Bar</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brushstroke edge into Cream Lodge -->
+    <svg class="brush-edge" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true" style="background: var(--basalt-900);">
+      <path d="M0,18 Q180,42 360,22 T720,26 T1080,16 T1440,28 L1440,44 L0,44 Z" fill="#f7f1e6"/>
+    </svg>
+
+    <!-- PARTIES, GROUPS, SOLDIERS, CAMPS -->
+    <section class="section section-cream" id="packages">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 data-i18n="pkg_title">Parties, Groups &amp; Community</h2>
+          <p class="section-sub" data-i18n="pkg_sub">Simple, transparent pricing with optional add-ons you can preview right here.</p>
+        </div>
+
+        <div class="calc-wrap reveal">
+          <div>
+            <div class="pkg-tabs" role="tablist" aria-label="Package types">
+              <button type="button" class="pkg-tab active" data-pkg="birthday" role="tab" aria-selected="true" data-i18n="tab_bday">Birthday Party</button>
+              <button type="button" class="pkg-tab" data-pkg="barmitzvah" role="tab" aria-selected="false" data-i18n="tab_bar">Bar / Bat Mitzvah</button>
+              <button type="button" class="pkg-tab" data-pkg="corporate" role="tab" aria-selected="false" data-i18n="tab_corp">Groups &amp; Corporate</button>
+              <button type="button" class="pkg-tab" data-pkg="idf" role="tab" aria-selected="false" data-i18n="tab_idf">Soldiers &amp; IDF</button>
+              <button type="button" class="pkg-tab" data-pkg="camps" role="tab" aria-selected="false" data-i18n="tab_camps">Camps</button>
+            </div>
+
+            <div class="pkg-panel active" id="panel-birthday">
+              <div class="pkg-row">
+                <div>
+                  <strong data-i18n="bday_base">Birthday Party Base Package</strong>
+                  <div style="font-size:0.9rem;color:var(--ink-muted);" data-i18n="bday_note">Bowling lanes, celebration room, food &amp; drinks setup.</div>
+                </div>
+                <div class="pkg-price">₪2,000</div>
+              </div>
+              <div class="pkg-row">
+                <label class="addon-check">
+                  <input type="checkbox" id="addon-bday-lt" data-price="700" />
+                  <span data-i18n="bday_addon">Add Laser Tag Arena (30 min session)</span>
+                </label>
+                <div class="pkg-price">+₪700</div>
+              </div>
+            </div>
+
+            <div class="pkg-panel" id="panel-barmitzvah">
+              <div class="pkg-row">
+                <div>
+                  <strong data-i18n="bar_base">Bar / Bat Mitzvah Celebration</strong>
+                  <div style="font-size:0.9rem;color:var(--ink-muted);" data-i18n="bar_note">Full private event flow with bowling &amp; Glatt Kosher feast.</div>
+                </div>
+                <div class="pkg-price">₪6,000</div>
+              </div>
+              <div class="pkg-row">
+                <label class="addon-check">
+                  <input type="checkbox" id="addon-bar-lt" data-price="1750" />
+                  <span data-i18n="bar_addon">Add Laser Tag Arena takeover</span>
+                </label>
+                <div class="pkg-price">+₪1,750</div>
+              </div>
+            </div>
+
+            <div class="pkg-panel" id="panel-corporate">
+              <div class="pkg-row">
+                <div>
+                  <strong data-i18n="corp_base">Groups &amp; Corporate Outing</strong>
+                  <div style="font-size:0.9rem;color:var(--ink-muted);" data-i18n="corp_note">Team bowling tournament and lounge hospitality.</div>
+                </div>
+                <div class="pkg-price">₪1,300</div>
+              </div>
+              <div class="pkg-row">
+                <label class="addon-check">
+                  <input type="checkbox" id="addon-corp-vr" data-price="375" />
+                  <span data-i18n="corp_addon">Add VR Arena team session</span>
+                </label>
+                <div class="pkg-price">+₪375</div>
+              </div>
+            </div>
+
+            <div class="pkg-panel" id="panel-idf">
+              <div class="pkg-row">
+                <div>
+                  <strong data-i18n="idf_base">Soldiers &amp; IDF Appreciation</strong>
+                  <div style="font-size:0.9rem;color:var(--ink-muted);" data-i18n="idf_note">Thank you for keeping the North safe. Valid IDF ID required.</div>
+                </div>
+                <div class="pkg-price" data-i18n="idf_discount">30% off</div>
+              </div>
+            </div>
+
+            <div class="pkg-panel" id="panel-camps">
+              <div class="pkg-row">
+                <div>
+                  <strong data-i18n="camps_base">Kids &amp; Youth Camps</strong>
+                  <div style="font-size:0.9rem;color:var(--ink-muted);" data-i18n="camps_note">Full week of supervised bowling, games, and summer fun.</div>
+                </div>
+                <div class="pkg-price" data-i18n="camps_price">₪400 / wk</div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="summary-card" aria-live="polite">
+            <div style="font-size:0.88rem;color:var(--amber-300);font-weight:600;" data-i18n="calc_label">Estimated Total</div>
+            <div class="summary-total" id="summary-total">₪2,000</div>
+            <p style="margin:0 0 18px;font-size:0.92rem;color:var(--ink-light-muted);" id="summary-detail" data-i18n="calc_detail_bday">
+              Birthday Party base package. Final quote confirmed when bookings open for Summer 2028.
+            </p>
+            <a href="#contact" class="btn btn-primary" style="width:100%;" data-i18n="calc_cta">Ask Alan &amp; Chana</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brushstroke edge back to dark -->
+    <svg class="brush-edge" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true" style="background: #f7f1e6;">
+      <path d="M0,22 Q240,2 480,26 T960,18 T1440,24 L1440,44 L0,44 Z" fill="#14110f"/>
+    </svg>
+
+    <!-- FOOD & BAR MENU -->
+    <section class="section section-stone" id="menu">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 data-i18n="menu_title">Glatt Kosher Meat Kitchen &amp; Bar</h2>
+          <p class="section-sub" data-i18n="menu_sub">Sample launch menu — comfort food made for sharing between games.</p>
+        </div>
+        <div class="menu-tabs" role="tablist" aria-label="Menu categories">
+          <button type="button" class="menu-tab active" data-cat="all" data-i18n="m_all">All</button>
+          <button type="button" class="menu-tab" data-cat="starters" data-i18n="m_starters">Starters</button>
+          <button type="button" class="menu-tab" data-cat="mains" data-i18n="m_mains">Grill &amp; Mains</button>
+          <button type="button" class="menu-tab" data-cat="drinks" data-i18n="m_drinks">Bar &amp; Drinks</button>
+        </div>
+        <div class="menu-grid">
+          <div class="menu-item" data-cat="starters">
+            <div>
+              <h4 data-i18n="mi_1_t">Basalt-Fired Pretzel Bites</h4>
+              <p data-i18n="mi_1_d">Warm soft bites with smoked mustard &amp; garlic aioli.</p>
+            </div>
+            <span class="menu-tag" data-i18n="m_share">Shareable</span>
+          </div>
+          <div class="menu-item" data-cat="starters">
+            <div>
+              <h4 data-i18n="mi_2_t">Crispy Golan Wings</h4>
+              <p data-i18n="mi_2_d">Choice of smoky maple BBQ or spicy silan glaze.</p>
+            </div>
+            <span class="menu-tag" data-i18n="m_glatt">Glatt</span>
+          </div>
+          <div class="menu-item" data-cat="mains">
+            <div>
+              <h4 data-i18n="mi_3_t">The Lodge Smash Burger</h4>
+              <p data-i18n="mi_3_d">Double seared beef, caramelized onions, house pickles, toasted brioche.</p>
+            </div>
+            <span class="menu-tag" data-i18n="m_sig">House Pick</span>
+          </div>
+          <div class="menu-item" data-cat="mains">
+            <div>
+              <h4 data-i18n="mi_4_t">Katzrin Brisket Platter</h4>
+              <p data-i18n="mi_4_d">Slow-smoked sliced brisket with herb fries &amp; slaw.</p>
+            </div>
+            <span class="menu-tag" data-i18n="m_glatt">Glatt</span>
+          </div>
+          <div class="menu-item" data-cat="drinks">
+            <div>
+              <h4 data-i18n="mi_5_t">Golan Tap Craft Pours</h4>
+              <p data-i18n="mi_5_d">Rotating cold local brews &amp; crisp lagers on tap.</p>
+            </div>
+            <span class="menu-tag" data-i18n="m_bar">Bar</span>
+          </div>
+          <div class="menu-item" data-cat="drinks">
+            <div>
+              <h4 data-i18n="mi_6_t">Hermon Citrus Mocktail</h4>
+              <p data-i18n="mi_6_d">Fresh grapefruit, rosemary sprig, sparkling soda &amp; honey.</p>
+            </div>
+            <span class="menu-tag" data-i18n="m_zero">Zero-Proof</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICES & HOURS -->
+    <section class="section section-cream" id="hours">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 data-i18n="hours_title">Prices &amp; Hours</h2>
+          <p class="section-sub" data-i18n="hours_sub">Planned operating hours for our Summer 2028 opening in Katzrin.</p>
+        </div>
+        <div class="split-2 reveal">
+          <div class="info-card">
+            <h3 data-i18n="hours_card_t">Opening Hours</h3>
+            <div class="data-row">
+              <span data-i18n="hr_sun_thu">Sunday – Thursday</span>
+              <strong>10:00 – 23:00</strong>
+            </div>
+            <div class="data-row">
+              <span data-i18n="hr_fri">Friday</span>
+              <strong>10:00 – 14:30</strong>
+            </div>
+            <div class="data-row">
+              <span data-i18n="hr_shabbat">Shabbat</span>
+              <span class="closed-pill" data-i18n="hr_closed">Closed</span>
+            </div>
+            <div class="data-row">
+              <span data-i18n="hr_motzash">Motzei Shabbat</span>
+              <strong data-i18n="hr_after">1 hr after Shabbat – 23:30</strong>
+            </div>
+          </div>
+          <div class="info-card">
+            <h3 data-i18n="prices_card_t">Quick Reference</h3>
+            <div class="data-row">
+              <span data-i18n="pr_bday">Birthday Party</span>
+              <strong>₪2,000 (+₪700 LT)</strong>
+            </div>
+            <div class="data-row">
+              <span data-i18n="pr_bar">Bar / Bat Mitzvah</span>
+              <strong>₪6,000 (+₪1,750 LT)</strong>
+            </div>
+            <div class="data-row">
+              <span data-i18n="pr_corp">Groups &amp; Corporate</span>
+              <strong>₪1,300 (+₪375 VR)</strong>
+            </div>
+            <div class="data-row">
+              <span data-i18n="pr_camps">Camps</span>
+              <strong data-i18n="camps_price">₪400 / wk</strong>
+            </div>
+            <div class="data-row">
+              <span data-i18n="pr_idf">Soldiers &amp; IDF</span>
+              <strong data-i18n="idf_discount">30% off</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT US -->
+    <section class="section section-dark" id="about">
+      <div class="container">
+        <div class="about-grid reveal">
+          <div>
+            <h2 style="font-size:clamp(2rem,3.6vw,2.7rem);margin-bottom:16px;" data-i18n="about_title">Built by Neighbors, for the Golan</h2>
+            <p style="color:var(--ink-light-muted);font-size:1.05rem;" data-i18n="about_p1">
+              GO.Land is founded by Alan &amp; Chana Frazin with a simple goal: give Katzrin and the entire Golan Heights a warm, welcoming mountain-lodge gathering place where families, teens, soldiers, and friends actually want to spend their evening.
+            </p>
+            <div class="charity-box">
+              <strong data-i18n="about_charity_t">10% to Charity</strong>
+              <p style="margin:6px 0 0;color:var(--cream-200);font-size:0.95rem;" data-i18n="about_charity_p">
+                10% of GO.Land's profits are donated directly to charity, supporting local families and community causes across the Golan and Israel.
+              </p>
+            </div>
+          </div>
+          <div style="text-align:center;">
+            <div class="vignette-frame" style="margin:0 auto;width:250px;height:250px;">
+              <svg viewBox="0 0 250 250" fill="none" aria-label="Golan mountain lodge emblem">
+                <circle cx="125" cy="125" r="96" stroke="#dfa043" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="5 5"/>
+                <path d="M40 165 L92 98 L128 142 L156 106 L210 165 Z" fill="#6b472b" fill-opacity="0.45" stroke="#f0bc68" stroke-width="2.2" stroke-linejoin="round"/>
+                <circle cx="164" cy="76" r="14" fill="#dfa043" fill-opacity="0.85"/>
+                <text x="125" y="198" text-anchor="middle" fill="#f7d79c" font-family="Rubik, sans-serif" font-weight="800" font-size="18">KATZRIN • GOLAN</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT & ACCESSIBILITY -->
+    <section class="section section-stone" id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 data-i18n="contact_title">Visit &amp; Connect</h2>
+          <p class="section-sub" data-i18n="contact_sub">Delek Mall, Katzrin — Opening Summer, 2028.</p>
+        </div>
+        <div class="contact-grid reveal">
+          <div class="contact-card">
+            <h4 data-i18n="c_loc_t">Location</h4>
+            <p data-i18n="c_loc_v">Delek Mall, Katzrin, Golan Heights</p>
+          </div>
+          <div class="contact-card">
+            <h4 data-i18n="c_phone_t">Phone / WhatsApp</h4>
+            <a href="tel:+972584976543" dir="ltr">+972-58-497-6543</a>
+          </div>
+          <div class="contact-card">
+            <h4 data-i18n="c_email_t">Email</h4>
+            <a href="mailto:alan@go-land.co.il">alan@go-land.co.il</a>
+          </div>
+        </div>
+
+        <div class="a11y-box reveal" id="accessibility">
+          <strong style="color:var(--amber-300);" data-i18n="a11y_t">Accessibility Statement:</strong>
+          <span data-i18n="a11y_p">
+            GO.Land is committed to full physical and digital accessibility for every guest in the Golan. For accessibility inquiries or accommodations, please reach out to:
+          </span>
+          <code>[ACCESSIBILITY COORDINATOR CONTACT]</code>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p style="margin:0;">
+      <strong>GO.Land</strong> — <span data-i18n="hero_tagline">Where Golanis Get Together</span> • Delek Mall, Katzrin • <span data-i18n="hero_opening">Opening Summer, 2028</span>
+    </p>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a
+    class="whatsapp-fab"
+    href="https://wa.me/972584976543"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat with GO.Land on WhatsApp"
+    title="WhatsApp +972-58-497-6543"
+  >
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.18h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.22 8.22 0 0 1-1.26-4.41c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.26-8.23 8.26zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.57c.12.16 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.48-.29z"/>
+    </svg>
+  </a>
+
+  <script>
+    (function () {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 1. i18n EN / HE Dictionary (GO.Land is ALWAYS GO.Land)
+      const i18n = {
+        en: {
+          nav_activities: 'Activities',
+          nav_packages: 'Parties & Groups',
+          nav_menu: 'Food & Bar',
+          nav_hours: 'Prices & Hours',
+          nav_about: 'About',
+          nav_contact: 'Contact',
+          hero_opening: 'Opening Summer, 2028',
+          hero_tagline: 'Where Golanis Get Together',
+          hero_desc: 'A warm winter mountain lodge in Katzrin bringing bowling, VR, two-level laser tag, and a Glatt Kosher meat kitchen & bar under one timber roof.',
+          hero_cta_explore: 'Explore Activities',
+          hero_cta_parties: 'Parties & Pricing',
+          club_title: 'Join the Birthday Club',
+          club_sub: 'Get early opening invites, founding-member perks, and birthday surprises before Summer 2028.',
+          club_name: 'Full Name',
+          club_email: 'Email Address',
+          club_month: 'Birthday Month',
+          club_submit: 'Save My Spot',
+          club_success: 'Welcome to the GO.Land Birthday Club! Your spot is saved for our Summer 2028 launch.',
+          act_title: 'Four Worlds Under One Roof',
+          act_sub: 'Built for Golan winters, summer nights, family Fridays, and unforgettable celebrations.',
+          bowl_title: 'Bowling Lounge',
+          bowl_desc: '10 full-size lanes framed in warm timber, crisp scoring, bumpers for younger bowlers, and lounge seating built for long evenings.',
+          bowl_stat1: '10 Lanes',
+          bowl_stat2: 'All Ages',
+          bowl_try: 'Roll a Strike',
+          vr_title: 'VR Arena',
+          vr_desc: 'Shared immersive adventures built for friends, families, and teams jumping into fast-paced worlds together.',
+          vr_stat1: '6 Players',
+          vr_stat2: '15 Min Sessions',
+          lt_title: 'Laser Tag Arena',
+          lt_desc: 'Two-level tactical arena packed with game modes for squads, birthdays, and high-energy group battles.',
+          lt_stat1: '2 Levels',
+          lt_stat2: '17+ Modes',
+          lt_stat3: 'Up to 24 Players',
+          lt_stat4: '30 Min',
+          lt_stat5: 'Min 120 cm',
+          food_title: 'Glatt Kosher Meat Kitchen & Bar',
+          food_desc: 'Hearty wood-fired comfort food, smash burgers, shareable platters, craft cocktails, mocktails, and cold Golan taps.',
+          food_stat1: 'Glatt Kosher Meat',
+          food_stat2: 'Full Bar',
+          pkg_title: 'Parties, Groups & Community',
+          pkg_sub: 'Simple, transparent pricing with optional add-ons you can preview right here.',
+          tab_bday: 'Birthday Party',
+          tab_bar: 'Bar / Bat Mitzvah',
+          tab_corp: 'Groups & Corporate',
+          tab_idf: 'Soldiers & IDF',
+          tab_camps: 'Camps',
+          bday_base: 'Birthday Party Base Package',
+          bday_note: 'Bowling lanes, celebration room, food & drinks setup.',
+          bday_addon: 'Add Laser Tag Arena (30 min session)',
+          bar_base: 'Bar / Bat Mitzvah Celebration',
+          bar_note: 'Full private event flow with bowling & Glatt Kosher feast.',
+          bar_addon: 'Add Laser Tag Arena takeover',
+          corp_base: 'Groups & Corporate Outing',
+          corp_note: 'Team bowling tournament and lounge hospitality.',
+          corp_addon: 'Add VR Arena team session',
+          idf_base: 'Soldiers & IDF Appreciation',
+          idf_note: 'Thank you for keeping the North safe. Valid IDF ID required.',
+          idf_discount: '30% off',
+          camps_base: 'Kids & Youth Camps',
+          camps_note: 'Full week of supervised bowling, games, and summer fun.',
+          camps_price: '₪400 / wk',
+          calc_label: 'Estimated Total',
+          calc_cta: 'Ask Alan & Chana',
+          menu_title: 'Glatt Kosher Meat Kitchen & Bar',
+          menu_sub: 'Sample launch menu — comfort food made for sharing between games.',
+          m_all: 'All',
+          m_starters: 'Starters',
+          m_mains: 'Grill & Mains',
+          m_drinks: 'Bar & Drinks',
+          m_share: 'Shareable',
+          m_glatt: 'Glatt',
+          m_sig: 'House Pick',
+          m_bar: 'Bar',
+          m_zero: 'Zero-Proof',
+          mi_1_t: 'Basalt-Fired Pretzel Bites',
+          mi_1_d: 'Warm soft bites with smoked mustard & garlic aioli.',
+          mi_2_t: 'Crispy Golan Wings',
+          mi_2_d: 'Choice of smoky maple BBQ or spicy silan glaze.',
+          mi_3_t: 'The Lodge Smash Burger',
+          mi_3_d: 'Double seared beef, caramelized onions, house pickles, toasted brioche.',
+          mi_4_t: 'Katzrin Brisket Platter',
+          mi_4_d: 'Slow-smoked sliced brisket with herb fries & slaw.',
+          mi_5_t: 'Golan Tap Craft Pours',
+          mi_5_d: 'Rotating cold local brews & crisp lagers on tap.',
+          mi_6_t: 'Hermon Citrus Mocktail',
+          mi_6_d: 'Fresh grapefruit, rosemary sprig, sparkling soda & honey.',
+          hours_title: 'Prices & Hours',
+          hours_sub: 'Planned operating hours for our Summer 2028 opening in Katzrin.',
+          hours_card_t: 'Opening Hours',
+          hr_sun_thu: 'Sunday – Thursday',
+          hr_fri: 'Friday',
+          hr_shabbat: 'Shabbat',
+          hr_closed: 'Closed',
+          hr_motzash: 'Motzei Shabbat',
+          hr_after: '1 hr after Shabbat – 23:30',
+          prices_card_t: 'Quick Reference',
+          pr_bday: 'Birthday Party',
+          pr_bar: 'Bar / Bat Mitzvah',
+          pr_corp: 'Groups & Corporate',
+          pr_camps: 'Camps',
+          pr_idf: 'Soldiers & IDF',
+          about_title: 'Built by Neighbors, for the Golan',
+          about_p1: "GO.Land is founded by Alan & Chana Frazin with a simple goal: give Katzrin and the entire Golan Heights a warm, welcoming mountain-lodge gathering place where families, teens, soldiers, and friends actually want to spend their evening.",
+          about_charity_t: '10% to Charity',
+          about_charity_p: "10% of GO.Land's profits are donated directly to charity, supporting local families and community causes across the Golan and Israel.",
+          contact_title: 'Visit & Connect',
+          contact_sub: 'Delek Mall, Katzrin — Opening Summer, 2028.',
+          c_loc_t: 'Location',
+          c_loc_v: 'Delek Mall, Katzrin, Golan Heights',
+          c_phone_t: 'Phone / WhatsApp',
+          c_email_t: 'Email',
+          a11y_t: 'Accessibility Statement:',
+          a11y_p: 'GO.Land is committed to full physical and digital accessibility for every guest in the Golan. For accessibility inquiries or accommodations, please reach out to:'
+        },
+        he: {
+          nav_activities: 'אטרקציות',
+          nav_packages: 'ימי הולדת וקבוצות',
+          nav_menu: 'אוכל ובר',
+          nav_hours: 'מחירים ושעות',
+          nav_about: 'עלינו',
+          nav_contact: 'צור קשר',
+          hero_opening: 'פתיחה בקיץ 2028',
+          hero_tagline: 'איפה הגולנים נפגשים',
+          hero_desc: 'מתחם בילוי חמים בסגנון בקתת הרים חורפית בקצרין: באולינג, VR, לייזר טאג בשתי קומות ומטבח בשרי גלאט כשר ובר תחת גג עץ אחד.',
+          hero_cta_explore: 'גלו את האטרקציות',
+          hero_cta_parties: 'מסיבות ומחירים',
+          club_title: 'הצטרפו למועדון ימי ההולדת',
+          club_sub: 'קבלו הזמנות מוקדמות לפתיחה, הטבות למייסדים והפתעות ליום ההולדת לקראת קיץ 2028.',
+          club_name: 'שם מלא',
+          club_email: 'כתובת אימייל',
+          club_month: 'חודש לידה',
+          club_submit: 'שמרו לי מקום',
+          club_success: 'ברוכים הבאים למועדון ימי ההולדת של GO.Land! המקום שלכם שמור לפתיחה בקיץ 2028.',
+          act_title: 'ארבעה עולמות תחת גג אחד',
+          act_sub: 'נבנה עבור חורפי הגולן, ערבי הקיץ, ימי שישי משפחתיים וחגיגות בלתי נשכחות.',
+          bowl_title: 'מתחם באולינג',
+          bowl_desc: '10 מסלולים מלאים במסגרת עץ חמימה, מסכי ניקוד חדים, מעקות לילדים ופינות ישיבה נוחות.',
+          bowl_stat1: '10 מסלולים',
+          bowl_stat2: 'לכל הגילאים',
+          bowl_try: 'זרקו סטרייק',
+          vr_title: 'זירת VR',
+          vr_desc: 'חוויות משותפות סוחפות לחברים, משפחות וצוותים שנכנסים יחד לעולמות קצביים.',
+          vr_stat1: '6 שחקנים',
+          vr_stat2: '15 דקות לסשן',
+          lt_title: 'זירת לייזר טאג',
+          lt_desc: 'זירה טקטית בשתי קומות עם מגוון מצבי משחק לקבוצות, ימי הולדת וקרבות אנרגטיים.',
+          lt_stat1: '2 קומות',
+          lt_stat2: '17+ מצבי משחק',
+          lt_stat3: 'עד 24 שחקנים',
+          lt_stat4: '30 דקות',
+          lt_stat5: 'מגובה 120 ס״מ',
+          food_title: 'מטבח בשרי גלאט כשר ובר',
+          food_desc: 'אוכל מנחם ועשיר מהאש, המבורגרים עסיסיים, מנות לחלוקה, קוקטיילים, מוקטיילים וברזים קרים מהגולן.',
+          food_stat1: 'בשרי גלאט כשר',
+          food_stat2: 'בר מלא',
+          pkg_title: 'מסיבות, קבוצות וקהילה',
+          pkg_sub: 'מחירים ברורים ושקופים עם תוספות שתוכלו לחשב כאן במקום.',
+          tab_bday: 'יום הולדת',
+          tab_bar: 'בר / בת מצווה',
+          tab_corp: 'קבוצות וחברות',
+          tab_idf: 'חיילים וצה״ל',
+          tab_camps: 'קייטנות',
+          bday_base: 'חבילת בסיס ליום הולדת',
+          bday_note: 'מסלולי באולינג, חדר חגיגה ואירוח אוכל ושתייה.',
+          bday_addon: 'תוספת לייזר טאג (סשן 30 דקות)',
+          bar_base: 'חגיגת בר / בת מצווה',
+          bar_note: 'אירוע פרטי מלא עם באולינג וסעודה גלאט כשר.',
+          bar_addon: 'תוספת סגירת זירת לייזר טאג',
+          corp_base: 'יום גיבוש לקבוצות וחברות',
+          corp_note: 'טורניר באולינג צוותי ואירוח מלא בלאונג׳.',
+          corp_addon: 'תוספת סשן צוותי ב-VR',
+          idf_base: 'הוקרה לחיילים וצה״ל',
+          idf_note: 'תודה על השמירה על הצפון. בהצגת תעודת חוגר/קצין בתוקף.',
+          idf_discount: '30% הנחה',
+          camps_base: 'קייטנות ילדים ונוער',
+          camps_note: 'שבוע שלם של באולינג, משחקים וכיף קיץ מודרך.',
+          camps_price: '₪400 / שבוע',
+          calc_label: 'הערכה כוללת',
+          calc_cta: 'דברו עם אלן וחנה',
+          menu_title: 'מטבח בשרי גלאט כשר ובר',
+          menu_sub: 'תפריט השקה לדוגמה — אוכל כיפי לחלוקה בין המשחקים.',
+          m_all: 'הכל',
+          m_starters: 'ראשונות',
+          m_mains: 'גריל ועיקריות',
+          m_drinks: 'בר ומשקאות',
+          m_share: 'לחלוקה',
+          m_glatt: 'גלאט',
+          m_sig: 'בחירת הבית',
+          m_bar: 'בר',
+          m_zero: 'ללא אלכוהול',
+          mi_1_t: 'פרעצל בייטס אפויים',
+          mi_1_d: 'כדורי בצק חמים עם חרדל מעושן ואיולי שום.',
+          mi_2_t: 'כנפיים פריכות מהגולן',
+          mi_2_d: 'בבחירת רוטב ברביקיו מייפל מעושן או סילאן פיקנטי.',
+          mi_3_t: 'סמאש בורגר הבקתה',
+          mi_3_d: 'בשר כפול צרוב, בצל מקורמל, חמוצים הבית ולחמניית בריוש.',
+          mi_4_t: 'פלטת בריסקט קצרין',
+          mi_4_d: 'בריסקט מעושן לאט עם צ׳יפס עשבי תיבול וקולסלאו.',
+          mi_5_t: 'בירות גולן מהחבית',
+          mi_5_d: 'מבחר משתנה של בירות מקומיות קרות ורעננות.',
+          mi_6_t: 'מוקטייל הדרי חרמון',
+          mi_6_d: 'אשכולית טרייה, ענף רוזמרין, סודה מוגזת ודבש.',
+          hours_title: 'מחירים ושעות פעילות',
+          hours_sub: 'שעות הפעילות המתוכננות לפתיחה בקיץ 2028 בקצרין.',
+          hours_card_t: 'שעות פתיחה',
+          hr_sun_thu: 'ראשון – חמישי',
+          hr_fri: 'שישי',
+          hr_shabbat: 'שבת',
+          hr_closed: 'סגור',
+          hr_motzash: 'מוצאי שבת',
+          hr_after: 'שעה אחרי צאת שבת – 23:30',
+          prices_card_t: 'טבלת מחירים מהירה',
+          pr_bday: 'יום הולדת',
+          pr_bar: 'בר / בת מצווה',
+          pr_corp: 'קבוצות וחברות',
+          pr_camps: 'קייטנות',
+          pr_idf: 'חיילים וצה״ל',
+          about_title: 'נבנה על ידי שכנים, עבור הגולן',
+          about_p1: 'GO.Land הוקם על ידי אלן וחנה פרזין במטרה פשוטה: לתת לקצרין ולרמת הגולן מקום מפגש חמים בסגנון בקתת הרים, שבו משפחות, בני נוער, חיילים וחברים באמת אוהבים לבלות.',
+          about_charity_t: '10% לצדקה',
+          about_charity_p: '10% מרווחי GO.Land נתרמים ישירות לצדקה ותומכים במשפחות ויוזמות קהילתיות בגולן ובארץ.',
+          contact_title: 'בואו לבקר ולדבר איתנו',
+          contact_sub: 'קניון דלק, קצרין — פתיחה בקיץ 2028.',
+          c_loc_t: 'מיקום',
+          c_loc_v: 'קניון דלק, קצרין, רמת הגולן',
+          c_phone_t: 'טלפון / וואטסאפ',
+          c_email_t: 'אימייל',
+          a11y_t: 'הצהרת נגישות:',
+          a11y_p: 'GO.Land מחויב לנגישות פיזית ודיגיטלית מלאה לכל אורח בגולן. לפניות והתאמות נגישות ניתן ליצור קשר:'
+        }
+      };
+
+      let lang = 'en';
+      const langBtn = document.getElementById('lang-toggle');
+      function applyLang(next) {
+        lang = next;
+        document.documentElement.lang = next;
+        document.documentElement.dir = next === 'he' ? 'rtl' : 'ltr';
+        langBtn.textContent = next === 'he' ? 'English' : 'עברית';
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (i18n[next][key]) el.textContent = i18n[next][key];
+        });
+        updateSummary();
+      }
+      langBtn.addEventListener('click', () => applyLang(lang === 'en' ? 'he' : 'en'));
+
+      // 2. Mobile Nav
+      const menuBtn = document.getElementById('menu-btn');
+      const navLinks = document.getElementById('nav-links');
+      menuBtn.addEventListener('click', () => {
+        const open = navLinks.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', String(open));
+      });
+      navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      }));
+
+      // 3. Scroll progress + header + parallax
+      const progress = document.getElementById('scroll-progress');
+      const header = document.getElementById('site-header');
+      const mtnFar = document.getElementById('mtn-far');
+      const mtnMid = document.getElementById('mtn-mid');
+      let ticking = false;
+      function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          const y = window.scrollY;
+          progress.style.transform = `scaleX(${Math.min(1, y / max)})`;
+          header.classList.toggle('scrolled', y > 40);
+          if (!reducedMotion && y < window.innerHeight * 1.2) {
+            mtnFar.style.transform = `translateY(${y * 0.14}px)`;
+            mtnMid.style.transform = `translateY(${y * 0.07}px)`;
+          }
+          ticking = false;
+        });
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      // 4. IntersectionObserver reveals
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+      // 5. Interactive Bowling Strike
+      const strikeBtn = document.getElementById('strike-btn');
+      const bowlingFrame = document.getElementById('bowling-frame');
+      strikeBtn.addEventListener('click', () => {
+        bowlingFrame.classList.remove('strike');
+        void bowlingFrame.offsetWidth;
+        bowlingFrame.classList.add('strike');
+        setTimeout(() => bowlingFrame.classList.remove('strike'), 1800);
+      });
+
+      // 6. Interactive Package Calculator
+      const pkgTabs = document.querySelectorAll('.pkg-tab');
+      const summaryTotal = document.getElementById('summary-total');
+      const summaryDetail = document.getElementById('summary-detail');
+      let currentPkg = 'birthday';
+      const baseData = {
+        birthday: { base: 2000, addonId: 'addon-bday-lt', en: 'Birthday Party', he: 'יום הולדת' },
+        barmitzvah: { base: 6000, addonId: 'addon-bar-lt', en: 'Bar / Bat Mitzvah', he: 'בר / בת מצווה' },
+        corporate: { base: 1300, addonId: 'addon-corp-vr', en: 'Groups & Corporate', he: 'קבוצות וחברות' },
+        idf: { label: '30% off', labelHe: '30% הנחה', en: 'Discount for Soldiers & IDF with valid ID.', he: 'הנחה לחיילים וצה״ל בהצגת תעודה.' },
+        camps: { label: '₪400 / wk', labelHe: '₪400 / שבוע', en: 'Per camper per week.', he: 'למשתתף לשבוע.' }
+      };
+      function updateSummary() {
+        const d = baseData[currentPkg];
+        if (d.base) {
+          const addon = document.getElementById(d.addonId);
+          const total = d.base + (addon && addon.checked ? Number(addon.dataset.price) : 0);
+          summaryTotal.textContent = `₪${total.toLocaleString()}`;
+          summaryDetail.textContent = lang === 'he'
+            ? `${d.he}${addon && addon.checked ? ' + תוספת' : ''}. הצעה סופית תאושר בפתיחת ההזמנות לקיץ 2028.`
+            : `${d.en}${addon && addon.checked ? ' + add-on' : ''}. Final quote confirmed when bookings open for Summer 2028.`;
+        } else {
+          summaryTotal.textContent = lang === 'he' ? d.labelHe : d.label;
+          summaryDetail.textContent = lang === 'he' ? d.he : d.en;
+        }
+        summaryTotal.classList.remove('bump');
+        void summaryTotal.offsetWidth;
+        summaryTotal.classList.add('bump');
+      }
+      pkgTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          currentPkg = tab.dataset.pkg;
+          pkgTabs.forEach(t => {
+            t.classList.toggle('active', t === tab);
+            t.setAttribute('aria-selected', String(t === tab));
+          });
+          document.querySelectorAll('.pkg-panel').forEach(p => p.classList.remove('active'));
+          document.getElementById(`panel-${currentPkg}`).classList.add('active');
+          updateSummary();
+        });
+      });
+      document.querySelectorAll('.addon-check input').forEach(cb => cb.addEventListener('change', updateSummary));
+
+      // 7. Menu Filter
+      const menuTabs = document.querySelectorAll('.menu-tab');
+      const menuItems = document.querySelectorAll('.menu-item');
+      menuTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const cat = tab.dataset.cat;
+          menuTabs.forEach(t => t.classList.toggle('active', t === tab));
+          menuItems.forEach(item => {
+            item.classList.toggle('hidden', cat !== 'all' && item.dataset.cat !== cat);
+          });
+        });
+      });
+
+      // 8. Hero Ember Canvas (Ambient + Burst on Birthday Club Submit)
+      const canvas = document.getElementById('ember-canvas');
+      const ctx = canvas.getContext('2d');
+      let embers = [];
+      function resizeCanvas() {
+        canvas.width = canvas.offsetWidth * (window.devicePixelRatio || 1);
+        canvas.height = canvas.offsetHeight * (window.devicePixelRatio || 1);
+        ctx.setTransform(window.devicePixelRatio || 1, 0, 0, window.devicePixelRatio || 1, 0, 0);
+      }
+      function seedEmbers(count = 34) {
+        embers = Array.from({ length: count }, () => ({
+          x: Math.random() * canvas.offsetWidth,
+          y: Math.random() * canvas.offsetHeight,
+          r: 1.2 + Math.random() * 2.6,
+          vy: 0.25 + Math.random() * 0.65,
+          vx: (Math.random() - 0.5) * 0.35,
+          a: 0.25 + Math.random() * 0.55
+        }));
+      }
+      function drawEmbers() {
+        ctx.clearRect(0, 0, canvas.offsetWidth, canvas.offsetHeight);
+        for (const e of embers) {
+          e.y -= e.vy;
+          e.x += e.vx + Math.sin(e.y * 0.02) * 0.15;
+          if (e.y < -10) {
+            e.y = canvas.offsetHeight + 10;
+            e.x = Math.random() * canvas.offsetWidth;
+          }
+          ctx.beginPath();
+          ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(240, 188, 104, ${e.a})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(drawEmbers);
+      }
+      if (!reducedMotion && canvas.getContext) {
+        resizeCanvas();
+        seedEmbers();
+        drawEmbers();
+        window.addEventListener('resize', resizeCanvas, { passive: true });
+      }
+
+      // 9. Birthday Club Form
+      const clubForm = document.getElementById('club-form');
+      const clubSuccess = document.getElementById('club-success');
+      clubForm.addEventListener('submit', e => {
+        e.preventDefault();
+        clubSuccess.classList.add('show');
+        clubForm.reset();
+        if (!reducedMotion) {
+          for (let i = 0; i < 18; i++) {
+            embers.push({
+              x: canvas.offsetWidth * 0.72 + (Math.random() - 0.5) * 140,
+              y: canvas.offsetHeight * 0.55,
+              r: 2 + Math.random() * 3,
+              vy: 1.4 + Math.random() * 1.8,
+              vx: (Math.random() - 0.5) * 2.2,
+              a: 0.9
+            });
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
