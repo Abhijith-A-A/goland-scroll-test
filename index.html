@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>GO.Land V2 — Current Stack vs cinematic-scroll</title>
+  <title>GO.Land V2 — Current Stack vs cinematic-scroll vs Hybrid</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@500;600;700&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -41,7 +41,7 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       z-index: 20;
@@ -77,18 +77,19 @@
       border-radius: 999px;
       border: 1px solid var(--border);
       gap: 2px;
+      flex-wrap: wrap;
     }
     button.pill {
       border: 0;
       background: transparent;
       color: var(--muted);
       font-family: 'Assistant', system-ui, sans-serif;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 999px;
       cursor: pointer;
-      min-height: 32px;
+      min-height: 30px;
       transition: transform 120ms ease, background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
     }
     button.pill:active { transform: scale(0.95); }
@@ -101,12 +102,16 @@
       background: var(--olive);
       color: #fff;
     }
+    button.pill.honey.active {
+      background: var(--honey);
+      color: #fff;
+    }
     a.direct {
       text-decoration: none;
       color: var(--olive);
       font-size: 12px;
       font-weight: 700;
-      padding: 5px 10px;
+      padding: 5px 9px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
@@ -126,7 +131,7 @@
       overflow: auto;
     }
     .pane {
-      display: flex;
+      display: none;
       flex-direction: column;
       min-width: 0;
       min-height: 0;
@@ -140,6 +145,7 @@
       font-size: 12.5px;
       font-weight: 700;
       color: var(--ink);
+      gap: 8px;
     }
     .pane-head .tag {
       font-size: 11px;
@@ -152,6 +158,7 @@
       text-decoration: none;
       font-size: 12px;
       font-weight: 700;
+      white-space: nowrap;
     }
     .pane-head a:hover { color: var(--olive); text-decoration: underline; }
     .frame-wrap {
@@ -168,6 +175,17 @@
       min-height: 0;
       border: 0;
       background: var(--bg);
+    }
+
+    /* Active pane visibility per mode */
+    body.mode-ac #pane-a,
+    body.mode-ac #pane-c,
+    body.mode-ab #pane-a,
+    body.mode-ab #pane-b,
+    body.mode-a #pane-a,
+    body.mode-b #pane-b,
+    body.mode-c #pane-c {
+      display: flex;
     }
 
     /* Mobile 390px phone bezel preview (default on desktop) */
@@ -216,7 +234,8 @@
       flex: 1;
       height: 100%;
     }
-    body.vp-desktop .pane + .pane {
+    body.vp-desktop.mode-ac #pane-c,
+    body.vp-desktop.mode-ab #pane-b {
       border-left: 2px solid var(--border);
     }
     body.vp-desktop .frame-wrap {
@@ -229,24 +248,19 @@
       border-bottom: 1px solid var(--border);
     }
 
-    /* Single-pane modes */
-    body.mode-a #pane-b { display: none; }
-    body.mode-b #pane-a { display: none; }
-    body.mode-a.vp-desktop #pane-a,
-    body.mode-b.vp-desktop #pane-b { flex: 1; border-left: 0; }
-
-    /* Real phone viewport: auto clean full-screen */
+    /* Real phone viewport: clean full-screen single pane */
     @media (max-width: 859px) {
-      .vp-toggle, .btn-both, .direct-wrap { display: none !important; }
+      .vp-toggle, .pair-btn, .direct-wrap { display: none !important; }
+      header { padding: 6px 10px; gap: 6px; }
       body main { padding: 0 !important; gap: 0 !important; overflow: hidden !important; align-items: stretch !important; }
-      body .pane { width: 100% !important; height: 100% !important; flex: 1 !important; }
+      body .pane { width: 100% !important; height: 100% !important; flex: 1 !important; border-left: 0 !important; }
       body .frame-wrap { border-radius: 0 !important; border: 0 !important; box-shadow: none !important; }
       body .notch { display: none !important; }
       body .pane-head { background: #F5EFE6; border-bottom: 1px solid var(--border); }
     }
   </style>
 </head>
-<body class="mode-both vp-mobile">
+<body class="mode-ac vp-mobile">
   <header>
     <div class="brand">
       <span>GO.Land</span>
@@ -254,17 +268,20 @@
     </div>
     <div class="controls">
       <div class="group" role="tablist" aria-label="View mode">
-        <button class="pill btn-both active" data-mode="both" type="button">Side-by-Side</button>
-        <button class="pill olive" data-mode="a" type="button">A: Current Stack</button>
-        <button class="pill" data-mode="b" type="button">B: cinematic-scroll</button>
+        <button class="pill honey pair-btn active" data-mode="ac" type="button">A vs C (Hybrid)</button>
+        <button class="pill pair-btn" data-mode="ab" type="button">A vs B</button>
+        <button class="pill olive" data-mode="a" type="button">A: Current</button>
+        <button class="pill" data-mode="b" type="button">B: Scroll Only</button>
+        <button class="pill honey" data-mode="c" type="button">C: Hybrid</button>
       </div>
       <div class="group vp-toggle" role="tablist" aria-label="Device frame">
         <button class="pill olive active" data-vp="mobile" type="button">Mobile 390px</button>
         <button class="pill" data-vp="desktop" type="button">Desktop Full</button>
       </div>
-      <div class="direct-wrap" style="display:flex;gap:6px;">
-        <a class="direct" href="./current-stack/" target="_blank" rel="noopener">Open A ↗</a>
-        <a class="direct" href="./cinematic-scroll-only/" target="_blank" rel="noopener">Open B ↗</a>
+      <div class="direct-wrap" style="display:flex;gap:5px;">
+        <a class="direct" href="./current-stack/" target="_blank" rel="noopener">A ↗</a>
+        <a class="direct" href="./cinematic-scroll-only/" target="_blank" rel="noopener">B ↗</a>
+        <a class="direct" href="./hybrid/" target="_blank" rel="noopener">C ↗</a>
       </div>
     </div>
   </header>
@@ -272,7 +289,7 @@
   <main>
     <section class="pane" id="pane-a">
       <div class="pane-head">
-        <span>A — Current Stack <span class="tag olive">shadcn · Aceternity · Magic UI · Motion</span></span>
+        <span>A — Current Stack <span class="tag olive">Primary baseline</span></span>
         <a href="./current-stack/" target="_blank" rel="noopener">Full tab ↗</a>
       </div>
       <div class="frame-wrap">
@@ -283,12 +300,23 @@
 
     <section class="pane" id="pane-b">
       <div class="pane-head">
-        <span>B — cinematic-scroll <span class="tag">4D Scroll Film + UI Library</span></span>
+        <span>B — cinematic-scroll <span class="tag">Scroll film only</span></span>
         <a href="./cinematic-scroll-only/" target="_blank" rel="noopener">Full tab ↗</a>
       </div>
       <div class="frame-wrap">
         <div class="notch"></div>
         <iframe title="GO.Land V2 Side B cinematic-scroll" src="./cinematic-scroll-only/"></iframe>
+      </div>
+    </section>
+
+    <section class="pane" id="pane-c">
+      <div class="pane-head">
+        <span>C — Hybrid <span class="tag">Current + 4D scroll fly-through</span></span>
+        <a href="./hybrid/" target="_blank" rel="noopener">Full tab ↗</a>
+      </div>
+      <div class="frame-wrap">
+        <div class="notch"></div>
+        <iframe title="GO.Land V2 Side C Hybrid" src="./hybrid/"></iframe>
       </div>
     </section>
   </main>
@@ -299,7 +327,7 @@
     const vpBtns = document.querySelectorAll('[data-vp]');
 
     function setMode(m) {
-      body.classList.remove('mode-both', 'mode-a', 'mode-b');
+      body.classList.remove('mode-ac', 'mode-ab', 'mode-a', 'mode-b', 'mode-c');
       body.classList.add('mode-' + m);
       modeBtns.forEach(b => b.classList.toggle('active', b.dataset.mode === m));
     }
@@ -314,7 +342,7 @@
     vpBtns.forEach(b => b.addEventListener('click', () => setVp(b.dataset.vp)));
 
     if (window.innerWidth < 860) {
-      setMode('a');
+      setMode('c');
     }
   </script>
 </body>
